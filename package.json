@@ -1,0 +1,83 @@
+{
+  "name": "tahsilat",
+  "version": "1.0.0",
+  "description": "Official Node.js SDK for the Tahsilat payment API",
+  "keywords": [
+    "tahsilat",
+    "payment",
+    "payments",
+    "payment gateway",
+    "3d secure",
+    "sanal pos",
+    "odeme",
+    "sdk",
+    "api"
+  ],
+  "homepage": "https://docs.tahsilat.com",
+  "bugs": {
+    "url": "https://github.com/tahsilatdev/tahsilat-node/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tahsilatdev/tahsilat-node.git"
+  },
+  "license": "MIT",
+  "author": "Tahsilat (https://tahsilat.com)",
+  "type": "commonjs",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./esm/index.d.mts",
+        "default": "./esm/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "esm",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "node scripts/clean.cjs && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:compat": "node test/compat/run.cjs",
+    "test:sandbox": "node test/sandbox/sandbox.cjs",
+    "check:package": "publint && attw --pack .",
+    "verify": "npm run format:check && npm run lint && npm run typecheck && npm run test:coverage && npm run build && npm run test:compat && npm run check:package",
+    "prepublishOnly": "npm run verify"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.6",
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.12",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2",
+    "publint": "^0.3.25",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=8"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}
