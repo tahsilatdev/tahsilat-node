@@ -446,6 +446,47 @@ describe('services', () => {
       expect((await client.products.search()).products).toEqual([]);
     });
 
+    it('sends the category and reads it back', async () => {
+      http.reply(success({ id: PRODUCT_ID, category_id: 203, category_name: 'Ayakkabı ve Çanta' }));
+
+      const product = await client.products.create({ ...params, category_id: 203 });
+
+      expect(decodeBody(http.lastApiRequest).category_id).toBe('203');
+      expect(product.category_id).toBe(203);
+      expect(product.category_name).toBe('Ayakkabı ve Çanta');
+    });
+
+    it('leaves the category out when it is not given', async () => {
+      http.reply(success({ id: PRODUCT_ID }));
+
+      await client.products.update(PRODUCT_ID, params);
+
+      expect(decodeBody(http.lastApiRequest)).not.toHaveProperty('category_id');
+    });
+
+    it('lists the product categories', async () => {
+      const groups = [
+        {
+          id: 2,
+          name: 'Fiziksel Ürünler',
+          categories: [
+            { id: 203, name: 'Ayakkabı ve Çanta', description: 'Bot, çanta.', is_default: false },
+          ],
+        },
+      ];
+      http.reply(success(groups));
+
+      expect(await client.products.listCategories()).toEqual(groups);
+      expect(http.lastApiRequest.method).toBe('GET');
+      expect(http.lastApiRequest.url).toBe(`${API_BASE}products/categories`);
+    });
+
+    it('returns an empty list when the API sends no categories', async () => {
+      http.reply(success(null));
+
+      expect(await client.products.listCategories()).toEqual([]);
+    });
+
     it('deletes a product', async () => {
       http.reply(success(null));
 

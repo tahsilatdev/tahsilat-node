@@ -3,6 +3,7 @@ import { MetadataInput, normalizeMetadata } from '../metadata';
 import { Id, SearchMeta } from '../resources/common';
 import {
   Product,
+  ProductCategoryGroup,
   ProductCreateParams,
   ProductData,
   ProductSearchParams,
@@ -89,6 +90,16 @@ export class ProductService extends Service {
     const products = Array.isArray(data.products) ? data.products : [];
 
     return { meta: data.meta, products: products.map((product) => new Product(product)) };
+  }
+
+  /** Lists the product categories, grouped. Use a category's `id` as `category_id`. */
+  async listCategories(options?: RequestOptions): Promise<ProductCategoryGroup[]> {
+    const envelope = await this.requester.request(
+      { method: 'GET', path: 'products/categories' },
+      options,
+    );
+
+    return Array.isArray(envelope.data) ? (envelope.data as ProductCategoryGroup[]) : [];
   }
 
   async delete(productId: Id, options?: RequestOptions): Promise<void> {

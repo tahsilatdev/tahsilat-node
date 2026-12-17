@@ -114,6 +114,7 @@ const product = await tahsilat.products.create({
   product_name: 'Kablosuz Kulaklık',
   price: 149900,
   description: 'Siyah',
+  category_id: 205, // opsiyonel, gönderilmezse varsayılan kategori atanır
   metadata: { sku: 'KK-001' },
 });
 
@@ -127,6 +128,18 @@ const result = await tahsilat.products.search({
 });
 
 await tahsilat.products.delete(product.id);
+```
+
+Kategori numaralarını API'den alabilirsiniz:
+
+```js
+const groups = await tahsilat.products.listCategories();
+
+for (const group of groups) {
+  for (const category of group.categories) {
+    console.log(group.name, category.id, category.name);
+  }
+}
 ```
 
 ### Ödeme (3D Secure)
@@ -281,6 +294,7 @@ console.log(bin.bank_name, bin.card_brand, bin.card_type);
 | `products`      | `updateMetadata(id, metadata)` | `POST products/update-metadata/{id}` |
 | `products`      | `search(params)`               | `GET products/search`                |
 | `products`      | `delete(id)`                   | `DELETE products/{id}`               |
+| `products`      | `listCategories()`             | `GET products/categories`            |
 | `subscriptions` | `cancel(id)`                   | `POST subscriptions/{id}/cancel`     |
 | `commissions`   | `search(params)`               | `GET pos/commissions`                |
 | `binLookup`     | `detail(params)`               | `GET bin-lookup`                     |
