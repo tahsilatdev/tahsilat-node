@@ -20,6 +20,8 @@ export interface ProductCreateParams {
   /** Price in minor units (kuruş). */
   price: number;
   description?: string;
+  /** See `products.listCategories()`. Omitted: the default on create, unchanged on update. */
+  category_id?: number;
   metadata?: MetadataInput;
   /** Marks the product as a subscription plan. */
   is_recurring?: boolean;
@@ -51,6 +53,8 @@ export interface ProductData {
   id: number;
   merchant_id?: number;
   product_name: string;
+  category_id?: number;
+  category_name?: string;
   /** Price in minor units (kuruş). */
   price: number;
   currency_code?: string;
@@ -102,6 +106,19 @@ export class Product extends ApiResource<ProductData> {
   getRecurringText(): string | null {
     return typeof this.recurring_text === 'string' ? this.recurring_text : null;
   }
+}
+
+export interface ProductCategory {
+  id: number;
+  name: string;
+  description: string;
+  is_default: boolean;
+}
+
+export interface ProductCategoryGroup {
+  id: number;
+  name: string;
+  categories: ProductCategory[];
 }
 
 export interface ProductSearchResult {

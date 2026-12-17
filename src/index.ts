@@ -91,6 +91,8 @@ export { Product } from './resources/product';
 export type {
   PriceFilter,
   PriceOperator,
+  ProductCategory,
+  ProductCategoryGroup,
   ProductCreateParams,
   ProductData,
   ProductSearchParams,

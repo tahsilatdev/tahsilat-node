@@ -4,6 +4,13 @@ All notable changes to this project are documented in this file. The format foll
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-12-17
+
+### Added
+
+- Product categories: `category_id` on `products.create` / `update`, `category_id` and
+  `category_name` on `Product`, and `products.listCategories()` for the available categories.
+
 ## [1.0.0] - Unreleased
 
 ### Added
