@@ -4,6 +4,13 @@ All notable changes to this project are documented in this file. The format foll
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.0] - 2026-12-23
+
+### Added
+
+- Subscription schedule: `billing_day` on `products.create` / `update` and on `Product`;
+  `first_charge_date`, `first_payment_amount` and `prorate_first_payment` on `payments.create`.
+
 ## [1.1.0] - 2026-12-17
 
 ### Added

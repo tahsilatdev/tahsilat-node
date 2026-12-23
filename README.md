@@ -240,6 +240,24 @@ const payment = await tahsilat.payments.create({
 });
 ```
 
+#### İlk çekim tarihi ve ilk ödeme tutarı
+
+Otomatik çekimler varsayılan olarak ilk ödemenin yapıldığı günü izler. Her ayın belli bir gününde çekim için ürüne `billing_day` (1-28, yalnız her ay yenilenen ürünler) verin ya da ödemede `first_charge_date` gönderin:
+
+```js
+const scheduledPayment = await tahsilat.payments.create({
+  amount: 250000,
+  product_ids: [plan.id],
+  first_charge_date: '2027-01-01',
+  prorate_first_payment: true, // ilk ödemeyi kalan gün sayısına göre Tahsilat hesaplar
+  // first_payment_amount: 80600, // ya da ilk ödeme tutarını siz belirleyin
+});
+```
+
+`amount` her zaman ürünlerin toplam tutarıdır; bu alanlar yalnız ilk ödemede çekilen tutarı değiştirir. `prorate_first_payment` ile `first_payment_amount` birlikte gönderilemez. Tüm kurallar: [docs.tahsilat.com](https://docs.tahsilat.com/api-reference/subscriptions).
+
+#### Abonelik işlemleri
+
 İlk ödeme ve sonraki her dönem tahsilatı ayrı bir işlem olarak bildirilir. İşlemdeki `subscription` bloğu aboneliğin kimliğini ve dönem numarasını taşır:
 
 ```js

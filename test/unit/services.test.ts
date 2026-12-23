@@ -133,6 +133,32 @@ describe('services', () => {
       expect(body.products).toBeUndefined();
     });
 
+    it('sends the subscription schedule fields', async () => {
+      http.reply(success({ transaction_id: TRANSACTION_ID }));
+
+      await client.payments.create({
+        amount: 250000,
+        product_ids: [PRODUCT_ID],
+        first_charge_date: '2027-01-01',
+        prorate_first_payment: true,
+      });
+
+      const prorated = decodeBody(http.lastApiRequest);
+
+      expect(prorated.first_charge_date).toBe('2027-01-01');
+      expect(prorated.prorate_first_payment).toBe('1');
+
+      http.reply(success({ transaction_id: TRANSACTION_ID }));
+
+      await client.payments.create({
+        amount: 250000,
+        product_ids: [PRODUCT_ID],
+        first_payment_amount: 80600,
+      });
+
+      expect(decodeBody(http.lastApiRequest).first_payment_amount).toBe('80600');
+    });
+
     it('leaves the currency to the API when it is omitted', async () => {
       http.reply(success({ transaction_id: TRANSACTION_ID }));
 
@@ -363,6 +389,7 @@ describe('services', () => {
       is_recurring: true,
       billing_interval: BillingInterval.MONTH,
       interval_count: 1,
+      billing_day: 4,
     };
 
     it('creates a recurring product', async () => {
@@ -377,6 +404,7 @@ describe('services', () => {
         is_recurring: '1',
         billing_interval: '3',
         interval_count: '1',
+        billing_day: '4',
       });
       expect(product).toBeInstanceOf(Product);
     });

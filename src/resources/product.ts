@@ -29,6 +29,8 @@ export interface ProductCreateParams {
   billing_interval?: BillingIntervalValue;
   /** Required when `is_recurring` is true: charge every N intervals, 1 to 366. */
   interval_count?: number;
+  /** Day of the month to charge on, 1 to 28. Monthly plans only (`interval_count` 1). */
+  billing_day?: number;
 }
 
 export type ProductUpdateParams = ProductCreateParams;
@@ -73,6 +75,7 @@ export interface ProductData {
   is_recurring?: boolean;
   billing_interval?: BillingIntervalValue | null;
   interval_count?: number | null;
+  billing_day?: number | null;
   recurring_text?: string | null;
   payment_link?: PaymentLinkInfo | null;
   edit_lock?: EditLockInfo | null;
