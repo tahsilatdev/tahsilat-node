@@ -27,6 +27,12 @@ export interface PaymentCreateParams {
   pre_auth?: boolean;
   /** POS credential to charge a subscription with. */
   subscription_credential_id?: Id;
+  /** Subscription payments: date of the first automatic charge, `YYYY-MM-DD`. */
+  first_charge_date?: string;
+  /** Subscription payments: amount of the first payment in minor units (kuruş). Not with `prorate_first_payment`. */
+  first_payment_amount?: number;
+  /** Subscription payments: charge only the days left until the first automatic charge. */
+  prorate_first_payment?: boolean;
 }
 
 export interface PaymentData {
